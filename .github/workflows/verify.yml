@@ -1,0 +1,39 @@
+name: Verify dispatch
+on:
+  push:
+    branches: [main]
+    paths: ['**.py', 'faq.json', 'schema.sql', 'requirements.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: demo
+          POSTGRES_PASSWORD: demo
+          POSTGRES_DB: repair
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U demo -d repair" --health-interval 5s --health-timeout 4s --health-retries 12
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+    env:
+      POSTGRES_DSN: postgresql://demo:demo@127.0.0.1:5432/repair
+      MONGO_URI: mongodb://127.0.0.1:27017
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -q -r requirements.txt
+      - run: python -m unittest -v
+      - run: python demo.py --db
+      - run: python verify.py
