@@ -1,0 +1,6 @@
+[
+ {"id":"F1","triggers":["inspection fee","visit charge","visiting charge","विजिट चार्ज","visit fee"],"answer":"Mock inspection visit fee is INR 299. Final repair cost depends on diagnosis and is not listed."},
+ {"id":"F2","triggers":["payment method","pay by","भुगतान","upi"],"answer":"Mock policy: cash or UPI after the visit."},
+ {"id":"F3","triggers":["warranty","वारंटी"],"answer":"Mock policy: 30-day workmanship warranty; part warranty varies."},
+ {"id":"F4","triggers":["working hours","opening hours","काम का समय"],"answer":"Mock service hours: 10 AM to 5 PM."}
+]

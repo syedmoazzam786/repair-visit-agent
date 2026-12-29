@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repair visits · Dispatch desk</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f6f6;color:#163343;font:15px/1.5 'Segoe UI',sans-serif;margin:0}
+header{background:#092f40;color:white;padding:20px 5%;display:flex;align-items:center;justify-content:space-between}
+header b{font-size:20px}header span{color:#8ce7d9}main{max-width:1160px;margin:24px auto;padding:0 20px}
+h1{font-size:32px;letter-spacing:-1px;margin:6px 0}h2{font-size:20px;margin:0 0 14px}
+section{padding:22px;background:white;border:1px solid #dce6e6;border-radius:14px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:18px;margin-top:18px}
+button,input,select,textarea{font:inherit;border-radius:8px;padding:9px;border:1px solid #cddcdd;background:white;color:inherit}
+input,select,textarea{width:100%;margin:5px 0 12px}button{cursor:pointer;font-weight:600}button:hover{background:#def5f2}
+#go{background:#086b61;color:white;padding:10px 22px}pre{font:14px/1.55 Consolas,monospace;background:#103344;color:#c2f7e8;padding:14px;white-space:pre-wrap;border-radius:10px;overflow-wrap:anywhere}
+#cases{display:flex;gap:7px;flex-wrap:wrap}#cases button{font-size:14px;padding:7px 11px}#cases .active{border-color:#087567;background:#d6f2eb;color:#005b52}
+#stats{margin:8px 0 18px;color:#476971}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px 6px;text-align:left;border-bottom:1px solid #e4ebed}
+small{color:#52727a}strong{color:#047468}#action{font-size:23px}#reason{min-height:43px}td.held{color:#a36015}td.ready{color:#06685a;font-weight:bold}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{font-size:12px}header b{font-size:16px}main{padding:0 10px}section{padding:16px}}
+</style>
+<header><b>Repair visits</b><span id="mode">Text simulation</span></header>
+<main><h1>Tomorrow’s dispatch desk</h1><div id="stats">Loading mock visits…</div>
+<div id="cases" aria-label="Recorded calls"></div>
+<div class="grid"><section><h2>Call review</h2><small id="context"></small><p id="input"></p><strong id="action"></strong><p id="reason"></p><div id="answer"></div><pre id="details"></pre></section>
+<section><h2>Technician schedule</h2><table><thead><tr><th>Tech</th><th>Time</th><th>Customer</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table><p id="promo"></p><small>Held slots stay reserved. Only green rows can be dispatched.</small></section></div>
+<section style="margin-top:18px"><h2>Try another call</h2><p>Use mock text only. This runs against V01 at 10 AM without changing the schedule.</p>
+<form id="trial"><label>Key<select name="key"><option value="1">1 · Confirm</option><option value="2">2 · Cancel</option><option value="3">3 · Reschedule</option><option value="7">7 · Wrong key</option><option value="">No answer</option></select></label>
+<label>Customer reply<textarea name="reply">Fridge not cooling. Near park. 10 AM.</textarea></label>
+<label>Question<input name="question" value="What is the inspection fee?"></label>
+<button id="go">Run call</button></form><pre hidden id="live"></pre></section></main>
+<script>
+const $=id=>document.getElementById(id), put=(id,value)=>$(id).textContent=value;
+const titles=['Wrong key','No answer','Away','Vague time','Full slot','Urgent','Unknown price','Opt out','Hindi','Cancel'];
+function show(r,b){
+ document.querySelectorAll('#cases button').forEach(x=>x.classList.toggle('active',x===b));
+ put('context',r.visit_id+'  /  '+r.customer+'  /  Key '+(r.call_responses[0].key||'—'));
+ put('input',[r.reply,r.question].filter(Boolean).join(' · ')||r.call_responses[0].status.replaceAll('_',' '));
+ put('action',r.human?'Human review':r.action==='confirmed'?'Confirmed':'Cancelled');
+ put('reason',r.reason);put('answer',r.answer||'');
+ put('details',JSON.stringify({details:r.details,do_not_call:r.opt_out,source_ids:r.sources},null,2))
+}
+async function batch(){
+ let d=await(await fetch('/batch')).json();put('mode',d.engine+' · Mock data');
+ put('stats',d.visits[0].date+'   /   10 calls   ·   3 technicians   ·   '+d.logs.filter(x=>x.human).length+' on hold   ·   '+d.remaining_waitlist.length+' still waiting');
+ d.logs.forEach((r,i)=>{let b=document.createElement('button');b.textContent=(i+1)+' '+titles[i];b.onclick=()=>show(r,b);$('cases').append(b);if(i===8)show(r,b)});
+ for(let v of d.schedule){let row=$('rows').insertRow();for(let x of [v.technician,v.slot,v.customer,v.status==='waitlist_confirmed'?'Promoted':v.status]){let c=row.insertCell();c.textContent=x;c.className=v.status==='held'?'held':'ready'}}
+ put('promo',d.promotions[0].customer+' took the released 15:00 slot after V10 cancelled.')
+}
+$('trial').onsubmit=async e=>{e.preventDefault();let res=await fetch('/call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});let r=await res.json();$('live').hidden=false;put('live',[r.action,r.reason,r.answer,JSON.stringify(r.details,null,2)].filter(Boolean).join('\n'));$('live').scrollIntoView({block:'nearest'})};batch()
+</script></html>

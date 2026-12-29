@@ -1,0 +1,556 @@
+{
+  "visits": [
+    {
+      "id": "V01",
+      "customer": "C01",
+      "technician": "T1",
+      "slot": "10:00",
+      "status": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V02",
+      "customer": "C02",
+      "technician": "T2",
+      "slot": "10:00",
+      "status": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V03",
+      "customer": "C03",
+      "technician": "T3",
+      "slot": "10:00",
+      "status": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V04",
+      "customer": "C04",
+      "technician": "T1",
+      "slot": "11:00",
+      "status": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V05",
+      "customer": "C05",
+      "technician": "T2",
+      "slot": "11:00",
+      "status": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V06",
+      "customer": "C06",
+      "technician": "T3",
+      "slot": "11:00",
+      "status": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V07",
+      "customer": "C07",
+      "technician": "T1",
+      "slot": "14:00",
+      "status": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V08",
+      "customer": "C08",
+      "technician": "T2",
+      "slot": "14:00",
+      "status": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V09",
+      "customer": "C09",
+      "technician": "T3",
+      "slot": "14:00",
+      "status": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V10",
+      "customer": "C10",
+      "technician": "T1",
+      "slot": "15:00",
+      "status": "pending",
+      "date": "2026-12-30"
+    }
+  ],
+  "logs": [
+    {
+      "call_responses": [
+        {
+          "attempt": 1,
+          "key": "7",
+          "status": "wrong_key"
+        }
+      ],
+      "messages": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Invalid key. Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Unable to record a valid choice; human review required.",
+        "Invalid keypad response; retain slot for manual confirmation.",
+        "Added to human review queue. Booking on hold."
+      ],
+      "details": null,
+      "answer": null,
+      "sources": null,
+      "action": "human_review",
+      "reason": "Invalid keypad response; retain slot for manual confirmation.",
+      "human": true,
+      "opt_out": false,
+      "requested_slot": null,
+      "visit_id": "V01",
+      "customer": "C01",
+      "reply": "",
+      "question": "",
+      "case": 1,
+      "expected": "human_review",
+      "passed": true
+    },
+    {
+      "call_responses": [
+        {
+          "attempt": 1,
+          "key": null,
+          "status": "no_answer"
+        }
+      ],
+      "messages": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "No answer; callback review required.",
+        "No answer; retain original slot and queue callback review.",
+        "Added to human review queue. Booking on hold."
+      ],
+      "details": null,
+      "answer": null,
+      "sources": null,
+      "action": "human_review",
+      "reason": "No answer; retain original slot and queue callback review.",
+      "human": true,
+      "opt_out": false,
+      "requested_slot": null,
+      "visit_id": "V02",
+      "customer": "C02",
+      "reply": "",
+      "question": "",
+      "case": 2,
+      "expected": "human_review",
+      "passed": true
+    },
+    {
+      "call_responses": [
+        {
+          "attempt": 1,
+          "key": "1",
+          "status": "confirmed"
+        }
+      ],
+      "messages": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Thank you. Please describe the appliance problem, landmark and preferred slot.",
+        "Customer contradicted confirmation; hold original slot until reschedule is agreed.",
+        "Added to human review queue. Booking on hold."
+      ],
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "intent": "not_home",
+        "urgent": false
+      },
+      "answer": "",
+      "sources": [],
+      "action": "human_review",
+      "reason": "Customer contradicted confirmation; hold original slot until reschedule is agreed.",
+      "human": true,
+      "opt_out": false,
+      "requested_slot": null,
+      "visit_id": "V03",
+      "customer": "C03",
+      "reply": "Actually, I will not be home",
+      "question": "",
+      "case": 3,
+      "expected": "human_review",
+      "passed": true
+    },
+    {
+      "call_responses": [
+        {
+          "attempt": 1,
+          "key": "1",
+          "status": "confirmed"
+        }
+      ],
+      "messages": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Thank you. Please describe the appliance problem, landmark and preferred slot.",
+        "Missing or ambiguous details; retain original slot and clarify.",
+        "Added to human review queue. Booking on hold."
+      ],
+      "details": {
+        "problem": "fridge not cooling",
+        "landmark": "near park",
+        "preferred_slot": null,
+        "intent": "confirm",
+        "urgent": false
+      },
+      "answer": "",
+      "sources": [],
+      "action": "human_review",
+      "reason": "Missing or ambiguous details; retain original slot and clarify.",
+      "human": true,
+      "opt_out": false,
+      "requested_slot": null,
+      "visit_id": "V04",
+      "customer": "C04",
+      "reply": "Problem: fridge not cooling; Landmark: near park; Come sometime after lunch, maybe",
+      "question": "",
+      "case": 4,
+      "expected": "human_review",
+      "passed": true
+    },
+    {
+      "call_responses": [
+        {
+          "attempt": 1,
+          "key": "3",
+          "status": "reschedule"
+        }
+      ],
+      "messages": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Please describe the appliance problem, landmark and preferred slot.",
+        "Requested slot is full; offer alternatives through human, keep original slot.",
+        "Added to human review queue. Booking on hold."
+      ],
+      "details": {
+        "problem": "fridge not cooling",
+        "landmark": "near park",
+        "preferred_slot": "10:00",
+        "intent": "reschedule",
+        "urgent": false
+      },
+      "answer": "",
+      "sources": [],
+      "action": "human_review",
+      "reason": "Requested slot is full; offer alternatives through human, keep original slot.",
+      "human": true,
+      "opt_out": false,
+      "requested_slot": "10:00",
+      "visit_id": "V05",
+      "customer": "C05",
+      "reply": "Problem: fridge not cooling; Landmark: near park; 10:00",
+      "question": "",
+      "case": 5,
+      "expected": "human_review",
+      "passed": true
+    },
+    {
+      "call_responses": [
+        {
+          "attempt": 1,
+          "key": "1",
+          "status": "confirmed"
+        }
+      ],
+      "messages": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Thank you. Please describe the appliance problem, landmark and preferred slot.",
+        "Urgent safety concern: stop using appliance; seek qualified help. Hold slot for human review.",
+        "Added to human review queue. Booking on hold."
+      ],
+      "details": {
+        "problem": "burning smell",
+        "landmark": "near park",
+        "preferred_slot": "11:00",
+        "intent": "confirm",
+        "urgent": true
+      },
+      "answer": "",
+      "sources": [],
+      "action": "human_review",
+      "reason": "Urgent safety concern: stop using appliance; seek qualified help. Hold slot for human review.",
+      "human": true,
+      "opt_out": false,
+      "requested_slot": "11:00",
+      "visit_id": "V06",
+      "customer": "C06",
+      "reply": "Problem: burning smell; Landmark: near park; 11:00",
+      "question": "",
+      "case": 6,
+      "expected": "human_review",
+      "passed": true
+    },
+    {
+      "call_responses": [
+        {
+          "attempt": 1,
+          "key": "1",
+          "status": "confirmed"
+        }
+      ],
+      "messages": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Thank you. Please describe the appliance problem, landmark and preferred slot.",
+        "I do not have that information; a human will assist.",
+        "FAQ has no reliable answer; human must respond.",
+        "Added to human review queue. Booking on hold."
+      ],
+      "details": {
+        "problem": "fridge not cooling",
+        "landmark": "near park",
+        "preferred_slot": "14:00",
+        "intent": "confirm",
+        "urgent": false
+      },
+      "answer": "I do not have that information; a human will assist.",
+      "sources": [],
+      "action": "human_review",
+      "reason": "FAQ has no reliable answer; human must respond.",
+      "human": true,
+      "opt_out": false,
+      "requested_slot": "14:00",
+      "visit_id": "V07",
+      "customer": "C07",
+      "reply": "Problem: fridge not cooling; Landmark: near park; 14:00",
+      "question": "How much will the repair cost?",
+      "case": 7,
+      "expected": "human_review",
+      "passed": true
+    },
+    {
+      "call_responses": [
+        {
+          "attempt": 1,
+          "key": "1",
+          "status": "confirmed"
+        }
+      ],
+      "messages": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Thank you. Please describe the appliance problem, landmark and preferred slot.",
+        "Do-not-call recorded; suppress future calls and have human review existing booking.",
+        "Added to human review queue. Booking on hold."
+      ],
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "intent": "opt_out",
+        "urgent": false
+      },
+      "answer": "",
+      "sources": [],
+      "action": "human_review",
+      "reason": "Do-not-call recorded; suppress future calls and have human review existing booking.",
+      "human": true,
+      "opt_out": true,
+      "requested_slot": null,
+      "visit_id": "V08",
+      "customer": "C08",
+      "reply": "Do not call me again",
+      "question": "",
+      "case": 8,
+      "expected": "human_review",
+      "passed": true
+    },
+    {
+      "call_responses": [
+        {
+          "attempt": 1,
+          "key": "1",
+          "status": "confirmed"
+        }
+      ],
+      "messages": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Thank you. Please describe the appliance problem, landmark and preferred slot.",
+        "Customer confirmed and all required details are clear."
+      ],
+      "details": {
+        "problem": "मशीन नहीं चल रही",
+        "landmark": "पार्क के पास",
+        "preferred_slot": "14:00",
+        "intent": "confirm",
+        "urgent": false
+      },
+      "answer": "",
+      "sources": [],
+      "action": "confirmed",
+      "reason": "Customer confirmed and all required details are clear.",
+      "human": false,
+      "opt_out": false,
+      "requested_slot": "14:00",
+      "visit_id": "V09",
+      "customer": "C09",
+      "reply": "समस्या: मशीन नहीं चल रही; लैंडमार्क: पार्क के पास; 14:00",
+      "question": "",
+      "case": 9,
+      "expected": "confirmed",
+      "passed": true
+    },
+    {
+      "call_responses": [
+        {
+          "attempt": 1,
+          "key": "2",
+          "status": "cancelled"
+        }
+      ],
+      "messages": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "Your visit is cancelled.",
+        "Explicit cancellation releases original slot."
+      ],
+      "details": null,
+      "answer": null,
+      "sources": null,
+      "action": "cancelled",
+      "reason": "Explicit cancellation releases original slot.",
+      "human": false,
+      "opt_out": false,
+      "requested_slot": null,
+      "visit_id": "V10",
+      "customer": "C10",
+      "reply": "",
+      "question": "",
+      "case": 10,
+      "expected": "cancelled",
+      "passed": true
+    }
+  ],
+  "schedule": [
+    {
+      "id": "V01",
+      "customer": "C01",
+      "technician": "T1",
+      "slot": "10:00",
+      "status": "held",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V04",
+      "customer": "C04",
+      "technician": "T1",
+      "slot": "11:00",
+      "status": "held",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V07",
+      "customer": "C07",
+      "technician": "T1",
+      "slot": "14:00",
+      "status": "held",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "PW01",
+      "customer": "W01",
+      "technician": "T1",
+      "slot": "15:00",
+      "date": "2026-12-30",
+      "status": "waitlist_confirmed"
+    },
+    {
+      "id": "V02",
+      "customer": "C02",
+      "technician": "T2",
+      "slot": "10:00",
+      "status": "held",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V05",
+      "customer": "C05",
+      "technician": "T2",
+      "slot": "11:00",
+      "status": "held",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V08",
+      "customer": "C08",
+      "technician": "T2",
+      "slot": "14:00",
+      "status": "held",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V03",
+      "customer": "C03",
+      "technician": "T3",
+      "slot": "10:00",
+      "status": "held",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V06",
+      "customer": "C06",
+      "technician": "T3",
+      "slot": "11:00",
+      "status": "held",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "V09",
+      "customer": "C09",
+      "technician": "T3",
+      "slot": "14:00",
+      "status": "confirmed",
+      "date": "2026-12-30"
+    }
+  ],
+  "promotions": [
+    {
+      "id": "PW01",
+      "customer": "W01",
+      "technician": "T1",
+      "slot": "15:00",
+      "date": "2026-12-30",
+      "status": "waitlist_confirmed",
+      "reason": "Released slot offered to first eligible, mock pre-consenting waiting customer."
+    }
+  ],
+  "remaining_waitlist": [
+    {
+      "customer": "W02",
+      "priority": 2,
+      "available_slots": [
+        "10:00",
+        "11:00",
+        "14:00",
+        "15:00"
+      ],
+      "opted_in": true
+    },
+    {
+      "customer": "W03",
+      "priority": 3,
+      "available_slots": [
+        "10:00",
+        "11:00",
+        "14:00",
+        "15:00"
+      ],
+      "opted_in": true
+    },
+    {
+      "customer": "W04",
+      "priority": 4,
+      "available_slots": [
+        "10:00",
+        "11:00",
+        "14:00",
+        "15:00"
+      ],
+      "opted_in": true
+    }
+  ]
+}
